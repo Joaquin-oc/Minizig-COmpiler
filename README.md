@@ -1,6 +1,6 @@
-# Compiladores Mini Zig | Proyecto de Compiladores 
+# Compiladores MiniZig | Proyecto de Compiladores
 
-En el presenta proyecto realizamos un compilador completo para **MiniZig**, un lenguaje de programación inspirado en [Zig](https://ziglang.org/), que genera código **Assembly x86-64** (Linux). 
+En el presente proyecto realizamos un compilador completo para **MiniZig**, un lenguaje de programación inspirado en [Zig](https://ziglang.org/), que genera código **Assembly x86-64** (Linux).
 
 > MiniZig adopta gran parte de la sintaxis y construcciones de Zig, pero **no** es una implementación completa del lenguaje oficial.
 
@@ -8,11 +8,12 @@ En el presenta proyecto realizamos un compilador completo para **MiniZig**, un l
 
 ## Integrantes
 
-| Nombre | 
+| Nombre |
 |---|
-| Joaquin Andre Ocaña Aniya | 
+| Joaquin Andre Ocaña Aniya |
 | Valeria Valentina Rios Gomez |
-| Adriana Lucia Castro Quiñones | 
+| Adriana Lucia Castro Quiñones |
+
 ---
 
 ## Descripción
@@ -29,7 +30,7 @@ Además, incluye un **backend en Node.js** que expone el compilador mediante una
 
 ---
 
-## 🔗 Repositorios
+## Repositorios
 
 - **Compilador / Backend:** https://github.com/valeriarios1502/Compiladores_MiniZig
 - **Frontend:** https://github.com/LuceNyx/proyectocompiladores2-front
@@ -66,31 +67,55 @@ pub fn main() i64 {
     return result;
 }
 ```
+
 La gramática completa se encuentra en la documentación del proyecto.
 
 ---
 
 ## Instalación y uso
 
+### 1. Clonar el repositorio
+
 ```bash
 git clone https://github.com/valeriarios1502/Compiladores_MiniZig.git
 cd Compiladores_MiniZig
 ```
+
+### 2. Compilar el compilador
+
+```bash
+g++ -std=c++17 main.cpp scanner.cpp token.cpp parser.cpp ast.cpp Typechecker.cpp visitor.cpp -o compilador
+```
+
+### 3. Ejecutar sobre un archivo de entrada
+
+```bash
+# Linux / macOS
+./compilador inputs/input1.txt
+
+# Windows (CMD / PowerShell)
+.\compilador.exe inputs\input1.txt
+```
+
+### 4. Ejecutar todos los inputs
+
+```bash
+python3 run_all_inputs.py
+```
+
+### 5. Backend (API HTTP)
+
 ```bash
 npm install
 ```
 
-<!-- TODO: ajustar comandos según el repositorio real -->
+> El Assembly generado está orientado a **Linux x86-64**. En macOS con Apple Silicon (ARM64) o en Windows, se recomienda ensamblar y ejecutar dentro de un contenedor Docker.
 
-### Ejecutar el servidor (API HTTP)
-
-```bash
-npm start
-```
+---
 
 ## Evaluación experimental
 
-Se compararon MiniZig, **Clang/LLVM**, **Rustc** y **Go Compiler** con tres benchmarks equivalentes, todos ejecutados en un contenedor Docker Linux x86-64. Los detalles están en el informe. 
+Se compararon MiniZig, **Clang/LLVM**, **Rustc** y **Go Compiler** con tres benchmarks equivalentes (loops, arrays y recursión), todos ejecutados en un contenedor Docker Linux x86-64. Los detalles están en el informe.
 
 **Herramientas de medición:** `hyperfine` (tiempo de compilación y ejecución), `/usr/bin/time -v` (memoria), `size` (tamaño de secciones) y `count_asm.py` (conteo de instrucciones Assembly).
 
@@ -109,5 +134,3 @@ Se compararon MiniZig, **Clang/LLVM**, **Rustc** y **Go Compiler** con tres benc
 - Desenrollado de bucles
 - Optimización de llamadas recursivas
 - Registrar el tiempo de ejecución de los binarios generados por MiniZig
-
----
